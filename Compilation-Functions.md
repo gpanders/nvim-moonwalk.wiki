@@ -19,3 +19,13 @@ require("moonwalk").add_loader("tl", function(src)
     return tl.pretty_print_ast(program)
 end)
 ```
+
+## Moonscript
+
+Requires LPEG in your Neovim `package.path`.
+
+```lua
+require("moonwalk").add_loader("moon", function(src)
+    return require("moonscript.base").to_lua(src)
+end)
+```
