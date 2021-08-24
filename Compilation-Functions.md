@@ -1,8 +1,9 @@
 ## Fennel
 
 ```lua
-require("moonwalk").add_loader("fnl", function(src)
-    return require("fennel").compileString(src)
+require("moonwalk").add_loader("fnl", function(src, path)
+    -- Pass the path to compileString to get better stack traces
+    return require("fennel").compileString(src, path)
 end)
 ```
 
