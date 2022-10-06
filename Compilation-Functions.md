@@ -1,4 +1,4 @@
-## Fennel
+## [Fennel](https://fennel-lang.org)
 
 ```lua
 require("moonwalk").add_loader("fnl", function(src, path)
@@ -7,7 +7,7 @@ require("moonwalk").add_loader("fnl", function(src, path)
 end)
 ```
 
-## Teal
+## [Teal](https://github.com/teal-language/tl)
 
 ```lua
 require("moonwalk").add_loader("tl", function(src, path)
@@ -21,12 +21,20 @@ require("moonwalk").add_loader("tl", function(src, path)
 end)
 ```
 
-## Moonscript
+## [Moonscript](https://moonscript.org)
 
 Requires LPEG in your Neovim `package.path`.
 
 ```lua
 require("moonwalk").add_loader("moon", function(src)
     return require("moonscript.base").to_lua(src)
+end)
+```
+
+## [Yuescript](https://github.com/pigpigyyy/Yuescript)
+
+```lua
+require("moonwalk").add_loader("yue", function(src, path)
+    return vim.fn.system {"yue", "-p", path}
 end)
 ```
